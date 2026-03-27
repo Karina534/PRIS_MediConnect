@@ -182,3 +182,337 @@
     border-right-color: var(--border);
   }
 }
+
+/* Doctor module UI (MediConnect) */
+.app-shell {
+  text-align: left;
+  background: radial-gradient(900px 500px at 20% 0%, rgba(170, 59, 255, 0.14), transparent 55%),
+    radial-gradient(700px 460px at 90% 10%, rgba(16, 185, 129, 0.12), transparent 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+  border-radius: 18px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(170, 59, 255, 0.10), rgba(16, 185, 129, 0.08));
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+}
+
+.topnav {
+  display: flex;
+  gap: 12px;
+}
+
+.topnav a {
+  color: var(--text-h);
+  text-decoration: none;
+  background: rgba(244, 243, 236, 0.55);
+  border: 1px solid rgba(229, 228, 231, 0.9);
+  padding: 8px 12px;
+  border-radius: 10px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.topnav a:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+  background: rgba(244, 243, 236, 0.75);
+}
+
+.content {
+  padding: 18px 24px 28px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 18px 22px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
+  backdrop-filter: blur(6px);
+}
+
+.card:hover {
+  box-shadow: var(--shadow);
+}
+
+.card__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.card__section {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.card__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+}
+
+.grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .grid--2 {
+    grid-template-columns: 1fr;
+  }
+  .content {
+    padding: 14px 14px 22px;
+  }
+  .topbar {
+    padding: 14px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.spaced {
+  margin-top: 2px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.text-error {
+  color: #d73a49;
+  background: rgba(215, 58, 73, 0.10);
+  border: 1px solid rgba(215, 58, 73, 0.25);
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.text-muted {
+  color: var(--text);
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.btn {
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.btn--primary {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.btn--secondary {
+  background: var(--social-bg);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-link {
+  text-decoration: none;
+  color: var(--text-h);
+  border: 1px solid var(--border);
+  background: rgba(170, 59, 255, 0.06);
+  border-radius: 10px;
+  padding: 10px 14px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn-link:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+  background: rgba(170, 59, 255, 0.10);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field__label {
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.field__input,
+.field__textarea {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field__input:focus,
+.field__textarea:focus {
+  outline: none;
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 4px var(--accent-bg);
+}
+
+.checkbox {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.checkbox__label {
+  user-select: none;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.list__item a {
+  display: block;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.list__item a:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+  border-color: rgba(170, 59, 255, 0.35);
+}
+
+.list__title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.list__meta {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.visit-list,
+.prescriptions {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.visit-list__item,
+.prescriptions__item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.visit-list__head {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.visit-list__date {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.visit-list__number {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.visit-list__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.visit-list__block {
+  display: flex;
+  gap: 10px;
+}
+
+.visit-list__label {
+  width: 140px;
+  flex: 0 0 140px;
+  color: var(--text);
+}
+
+.visit-list__value {
+  flex: 1 1 auto;
+}
+
+.prescriptions__title {
+  font-weight: 600;
+}
+
+.prescriptions__meta {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text);
+}
