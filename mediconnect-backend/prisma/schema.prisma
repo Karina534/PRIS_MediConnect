@@ -1,0 +1,94 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model DoctorProfile {
+  id               Int      @id @default(autoincrement())
+  fullName         String
+  specialization   String
+  licenseNumber    String   @unique
+  experienceYears  Int
+  phone            String
+  email            String   @unique
+  hospitalName     String
+  hospitalNumber   String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Patient {
+  id           Int      @id @default(autoincrement())
+  fullName     String
+  birthDate    String   // ISO date string
+  gender       String   // 'Мужской' | 'Женский'
+  passportSeries String
+  passportNumber String
+  visits       Visit[]
+  labResults   LabResult[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([passportSeries, passportNumber])
+}
+
+model Visit {
+  id               Int      @id @default(autoincrement())
+  patientId        Int
+  patient          Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  visitNumber      String
+  visitDate        String   // ISO date string
+  hospitalName     String
+  hospitalNumber   String
+  complaints       String
+  diagnosis        String
+  recommendations  String
+  prescription     Prescription?
+  document         VisitDocument?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([patientId])
+}
+
+model Prescription {
+  id             Int      @id @default(autoincrement())
+  visitId        Int      @unique
+  visit          Visit    @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  medicationName String
+  dosage         String
+  prescribedAt   String   // ISO date string
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model VisitDocument {
+  id        Int      @id @default(autoincrement())
+  visitId   Int      @unique
+  visit     Visit    @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  fileName  String
+  mimeType  String
+  dataUrl   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model LabResult {
+  id        Int      @id @default(autoincrement())
+  patientId Int
+  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  name      String
+  value     String
+  date      String   // ISO date string
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([patientId])
+}
