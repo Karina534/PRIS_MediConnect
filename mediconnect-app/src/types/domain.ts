@@ -6,6 +6,12 @@ export interface DoctorProfile {
   experienceYears: number;
   phone: string;
   email: string;
+  hospital: HospitalInfo;
+}
+
+export interface HospitalInfo {
+  name: string;
+  number: string;
 }
 
 export interface PatientPassport {
@@ -38,6 +44,7 @@ export interface Visit {
   patientId: number;
   visitNumber: string;
   visitDate: string;
+  hospital: HospitalInfo;
   complaints: string;
   diagnosis: string;
   recommendations: string;
@@ -49,6 +56,7 @@ export interface CreateVisitDto {
   patientId: number;
   visitNumber: string;
   visitDate: string;
+  hospital: HospitalInfo;
   complaints: string;
   diagnosis: string;
   recommendations: string;

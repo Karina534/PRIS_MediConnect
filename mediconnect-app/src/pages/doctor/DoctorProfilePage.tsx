@@ -84,6 +84,28 @@ export function DoctorProfilePage() {
           disabled={!isEditing}
           onChange={(e) => setDraft({ ...draft, email: e.target.value })}
         />
+        <TextInput
+          label="Больница (название)"
+          value={draft.hospital.name}
+          disabled={!isEditing}
+          onChange={(e) =>
+            setDraft({
+              ...draft,
+              hospital: { ...draft.hospital, name: e.target.value },
+            })
+          }
+        />
+        <TextInput
+          label="Больница (номер)"
+          value={draft.hospital.number}
+          disabled={!isEditing}
+          onChange={(e) =>
+            setDraft({
+              ...draft,
+              hospital: { ...draft.hospital, number: e.target.value },
+            })
+          }
+        />
       </div>
 
       <div className="card__actions">

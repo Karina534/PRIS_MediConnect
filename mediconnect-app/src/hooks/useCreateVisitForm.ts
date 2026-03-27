@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { CreateVisitDto, Prescription, VisitDocument } from '../types/domain';
 import { createVisitForPatient } from '../services/visitService';
+import { getDoctorProfile } from '../services/doctorService';
 import { getTodayDateInput } from '../utils/date';
 import { generateVisitNumber } from '../utils/visit';
 
@@ -63,6 +64,8 @@ export function useCreateVisitForm(patientId: number) {
       setStatus('loading');
       setError(null);
 
+      const doctorProfile = await getDoctorProfile();
+
       const prescription: Prescription | undefined = form.shouldPrescribe
         ? {
             medicationName: form.medicationName,
@@ -75,6 +78,7 @@ export function useCreateVisitForm(patientId: number) {
         patientId,
         visitNumber: form.visitNumber,
         visitDate: form.visitDate,
+        hospital: doctorProfile.hospital,
         complaints: form.complaints,
         diagnosis: form.diagnosis,
         recommendations: form.recommendations,

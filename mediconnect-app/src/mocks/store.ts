@@ -9,6 +9,10 @@ export let doctorProfile: DoctorProfile = {
   experienceYears: 12,
   phone: '+7 (999) 123-45-67',
   email: 'ivanov.i@mediconnect.ru',
+  hospital: {
+    name: 'Городская клиническая больница',
+    number: '12',
+  },
 };
 
 export let patients: Patient[] = [
@@ -49,6 +53,10 @@ export let visits: Visit[] = [
     patientId: 101,
     visitNumber: 'V-101-202503-1001',
     visitDate: '2025-03-15',
+    hospital: {
+      name: 'Городская клиническая больница',
+      number: '12',
+    },
     complaints: 'Одышка при нагрузке, периодические боли в груди.',
     diagnosis: 'Ишемическая болезнь сердца (под вопросом).',
     recommendations: 'ЭКГ, анализы крови, ограничить интенсивные нагрузки.',
@@ -63,6 +71,10 @@ export let visits: Visit[] = [
     patientId: 101,
     visitNumber: 'V-101-202404-1002',
     visitDate: '2024-04-10',
+    hospital: {
+      name: 'Областная клиническая больница',
+      number: '3',
+    },
     complaints: 'Повышенное давление, слабость.',
     diagnosis: 'Гипертоническая болезнь I степени.',
     recommendations: 'Контроль АД, диета с ограничением соли.',
@@ -72,6 +84,10 @@ export let visits: Visit[] = [
     patientId: 102,
     visitNumber: 'V-102-202405-2001',
     visitDate: '2024-05-02',
+    hospital: {
+      name: 'Многопрофильный медицинский центр',
+      number: '7',
+    },
     complaints: 'Головные боли, снижение работоспособности.',
     diagnosis: 'Мигрень.',
     recommendations: 'Сон, водный режим, обезболивающее по требованию.',
@@ -131,6 +147,7 @@ export function createVisitForPatient(patientId: number, dto: CreateVisitDto): V
     patientId,
     visitNumber: dto.visitNumber,
     visitDate: dto.visitDate,
+    hospital: dto.hospital ?? doctorProfile.hospital,
     complaints: dto.complaints,
     diagnosis: dto.diagnosis,
     recommendations: dto.recommendations,

@@ -87,6 +87,12 @@ export function DoctorPatientCardPage() {
                   <div className="visit-list__label">Рекомендации</div>
                   <div className="visit-list__value">{v.recommendations}</div>
                 </div>
+                <div className="visit-list__block">
+                  <div className="visit-list__label">Больница</div>
+                  <div className="visit-list__value">
+                    {v.hospital.name} №{v.hospital.number}
+                  </div>
+                </div>
                 {v.document ? (
                   <div className="visit-list__block">
                     <div className="visit-list__label">Документ</div>
