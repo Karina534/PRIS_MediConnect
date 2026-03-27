@@ -37,6 +37,12 @@ export let patients: Patient[] = [
 
 const prescription = (p: Omit<Prescription, 'prescribedAt'> & { prescribedAt: string }): Prescription => p;
 
+function daysAgo(days: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  return date.toISOString().slice(0, 10);
+}
+
 export let visits: Visit[] = [
   {
     id: 1,
@@ -80,42 +86,42 @@ export let labResults: LabResult[] = [
     patientId: 101,
     name: 'Общий анализ крови',
     value: 'В пределах нормы',
-    date: '2025-02-10',
+    date: daysAgo(45),
   },
   {
     id: 2,
     patientId: 101,
     name: 'Глюкоза (венозная кровь)',
     value: '5.2 ммоль/л',
-    date: '2025-01-18',
+    date: daysAgo(68),
   },
   {
     id: 3,
     patientId: 102,
     name: 'Биохимический анализ крови',
     value: 'Незначительные отклонения АЛТ',
-    date: '2024-11-03',
+    date: daysAgo(120),
   },
   {
     id: 4,
     patientId: 102,
     name: 'ТТГ (тиреотропный гормон)',
     value: '2.1 мкМЕ/мл',
-    date: '2025-01-27',
+    date: daysAgo(59),
   },
   {
     id: 5,
     patientId: 103,
     name: 'Липидный профиль',
     value: 'Общий холестерин: 5.8 ммоль/л',
-    date: '2024-12-15',
+    date: daysAgo(102),
   },
   {
     id: 6,
     patientId: 103,
     name: 'Креатинин',
     value: '97 мкмоль/л',
-    date: '2025-02-08',
+    date: daysAgo(47),
   },
 ];
 
