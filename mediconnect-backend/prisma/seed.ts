@@ -26,6 +26,7 @@ async function main() {
       experienceYears: 12,
       phone: '+7 (999) 123-45-67',
       email: 'ivanov.i@mediconnect.ru',
+      password: 'Doctor123',
       hospitalName: 'Городская клиническая больница',
       hospitalNumber: '12',
     },
@@ -39,6 +40,8 @@ async function main() {
       gender: 'Мужской',
       passportSeries: '4501',
       passportNumber: '123456',
+      email: 'petrov.p@mediconnect.ru',
+      password: 'Patient123',
     },
   });
 
@@ -49,6 +52,8 @@ async function main() {
       gender: 'Женский',
       passportSeries: '4512',
       passportNumber: '654321',
+      email: 'sidorova.a@mediconnect.ru',
+      password: 'Patient123',
     },
   });
 
@@ -59,6 +64,8 @@ async function main() {
       gender: 'Мужской',
       passportSeries: '4000',
       passportNumber: '998877',
+      email: 'kuznetsov.a@mediconnect.ru',
+      password: 'Patient123',
     },
   });
 

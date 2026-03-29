@@ -13,3 +13,8 @@ export async function getPatientById(patientId: number): Promise<Patient> {
   return response.data;
 }
 
+export async function updatePatientById(patientId: number, patient: Patient): Promise<Patient> {
+  const response = await apiClient.put<Patient>(`/patients/${patientId}`, patient);
+  return response.data;
+}
+

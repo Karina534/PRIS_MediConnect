@@ -18,8 +18,10 @@ model DoctorProfile {
   experienceYears  Int
   phone            String
   email            String   @unique
+  password         String
   hospitalName     String
   hospitalNumber   String
+  appointments     Appointment[]
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 }
@@ -28,15 +30,35 @@ model Patient {
   id           Int      @id @default(autoincrement())
   fullName     String
   birthDate    String   // ISO date string
-  gender       String   // 'Мужской' | 'Женский'
+  gender       String   @default("Не указан")
   passportSeries String
   passportNumber String
+  email        String   @unique
+  password     String
   visits       Visit[]
   labResults   LabResult[]
+  appointments Appointment[]
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
   @@unique([passportSeries, passportNumber])
+}
+
+model Appointment {
+  id              Int           @id @default(autoincrement())
+  patientId       Int
+  patient         Patient       @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctorId        Int
+  doctor          DoctorProfile @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  appointmentDate String
+  appointmentTime String
+  status          String        @default("booked")
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([patientId])
+  @@index([doctorId])
+  @@unique([doctorId, appointmentDate, appointmentTime])
 }
 
 model Visit {

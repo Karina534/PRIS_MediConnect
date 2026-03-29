@@ -23,7 +23,8 @@ export interface Patient {
   id: number;
   fullName: string;
   birthDate: string;
-  gender: 'Мужской' | 'Женский';
+  gender: 'Мужской' | 'Женский' | 'Не указан';
+  email: string;
   passport: PatientPassport;
 }
 

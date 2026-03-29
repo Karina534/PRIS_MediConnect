@@ -7,6 +7,9 @@ import { doctorRoutes } from './routes/doctor.js';
 import { patientRoutes } from './routes/patient.js';
 import { visitRoutes } from './routes/visit.js';
 import { labResultRoutes } from './routes/labResult.js';
+import { authRoutes } from './routes/auth.js';
+import { doctorsRoutes } from './routes/doctors.js';
+import { appointmentsRoutes } from './routes/appointments.js';
 
 dotenv.config();
 
@@ -24,7 +27,10 @@ app.get('/health', (req: Request, res: Response) => {
 });
 
 // Routes
+app.use('/auth', authRoutes(prisma));
 app.use('/doctor', doctorRoutes(prisma));
+app.use('/doctors', doctorsRoutes(prisma));
+app.use('/appointments', appointmentsRoutes(prisma));
 app.use('/patients', patientRoutes(prisma));
 app.use('/patients', visitRoutes(prisma));
 app.use('/patients', labResultRoutes(prisma));

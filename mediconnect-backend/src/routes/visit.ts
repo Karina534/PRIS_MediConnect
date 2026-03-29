@@ -1,6 +1,10 @@
 import { Router, Request, Response } from 'express';
 import { PrismaClient } from '@prisma/client';
 
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
 export function visitRoutes(prisma: PrismaClient) {
   const router = Router();
 
@@ -57,6 +61,16 @@ export function visitRoutes(prisma: PrismaClient) {
       const patientId = Number(req.params.id);
       const { visitNumber, visitDate, hospital, complaints, diagnosis, recommendations, prescription, document } = req.body;
 
+      if (!isNonEmptyString(complaints)) {
+        return res.status(400).json({ message: 'Поле "Жалобы пациента" не может быть пустым' });
+      }
+      if (!isNonEmptyString(diagnosis)) {
+        return res.status(400).json({ message: 'Поле "Диагноз" не может быть пустым' });
+      }
+      if (!isNonEmptyString(recommendations)) {
+        return res.status(400).json({ message: 'Поле "Рекомендации" не может быть пустым' });
+      }
+
       // Check if patient exists
       const patient = await prisma.patient.findUnique({ where: { id: patientId } });
       if (!patient) {
@@ -70,9 +84,9 @@ export function visitRoutes(prisma: PrismaClient) {
           visitDate,
           hospitalName: hospital.name,
           hospitalNumber: hospital.number,
-          complaints,
-          diagnosis,
-          recommendations,
+          complaints: complaints.trim(),
+          diagnosis: diagnosis.trim(),
+          recommendations: recommendations.trim(),
           prescription: prescription
             ? {
                 create: {
